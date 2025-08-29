@@ -2,7 +2,14 @@
 
 一个功能强大且灵活的 Vue 3 工具栏组件，支持通过 JSON 配置自定义按钮布局，采用现代扁平化设计风格。
 
-## 🎨 新特性 (v2.0)
+## 🎨 新特性 (v3.0)
+
+- ✅ **Ribbon 分组功能** - 类似 Microsoft Office 的 Ribbon 界面
+- ✅ **二级分组支持** - 每个分组内可包含多个子分组
+- ✅ **灵活布局** - 子分组可设置横向或纵向排列
+- ✅ **分组标签** - 在分组下方显示分组名称
+
+## 🎨 特性 (v2.0)
 
 - ✅ **扁平化设计** - 无边框、无阴影的现代风格
 - ✅ **零间距布局** - 按钮间距为0，紧密排列
@@ -30,6 +37,8 @@ npm install @vitejs/plugin-vue
 
 ## 基本用法
 
+### 传统工具栏
+
 ```vue
 <template>
   <ToolbarZ :config="toolbarConfig" @button-click="handleButtonClick" />
@@ -44,7 +53,7 @@ export default {
   setup() {
     const toolbarConfig = {
       direction: 'horizontal',        // 布局方向
-      backgroundColor: '#ffffff',    // 工具栏背景色（新功能）
+      backgroundColor: '#ffffff',    // 工具栏背景色
       buttons: [
         {
           id: 'save',
@@ -53,8 +62,8 @@ export default {
           icon: '💾',
           shortcut: 'Ctrl+S',
           size: 'medium',
-          variant: 'primary',         // 背景色变体（新功能）
-          textPosition: 'right'       // 文字位置（新功能）
+          variant: 'primary',         // 背景色变体
+          textPosition: 'right'       // 文字位置
         }
       ]
     }
@@ -69,6 +78,77 @@ export default {
 </script>
 ```
 
+### Ribbon 工具栏 (新功能)
+
+```vue
+<template>
+  <ToolbarZ :config="ribbonConfig" @button-click="handleButtonClick" />
+</template>
+
+<script>
+import { ref } from 'vue'
+import ToolbarZ from './component/common/ToolbarZ.vue'
+
+export default {
+  components: { ToolbarZ },
+  setup() {
+    const ribbonConfig = {
+      direction: 'horizontal',      // Ribbon仅在水平方向有效
+      backgroundColor: '#f8f9fa',
+      ribbonGroups: [               // 使用ribbonGroups替代buttons
+        {
+          name: '文件',             // 分组名称
+          subGroups: [              // 二级分组
+            {
+              direction: 'vertical', // 子分组布局：'horizontal' 或 'vertical'
+              buttons: [
+                {
+                  id: 'new',
+                  name: '新建',
+                  text: '新建',
+                  icon: '📄',
+                  variant: 'default',
+                  size: 'small'
+                },
+                {
+                  id: 'open',
+                  name: '打开',
+                  text: '打开',
+                  icon: '📂',
+                  variant: 'default',
+                  size: 'small'
+                }
+              ]
+            },
+            {
+              direction: 'horizontal',
+              buttons: [
+                {
+                  id: 'save',
+                  name: '保存',
+                  text: '保存',
+                  icon: '💾',
+                  variant: 'primary',
+                  size: 'large',
+                  textPosition: 'bottom'
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    
+    const handleButtonClick = (button) => {
+      console.log('按钮被点击:', button)
+    }
+    
+    return { ribbonConfig, handleButtonClick }
+  }
+}
+</script>
+```
+
 ## 配置选项
 
 ### 工具栏配置 (config)
@@ -76,7 +156,22 @@ export default {
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | direction | String | 'horizontal' | 布局方向：'horizontal' 或 'vertical' |
-| backgroundColor | String | '#ffffff' | 工具栏背景色（新功能） |
+| backgroundColor | String | '#ffffff' | 工具栏背景色 |
+| buttons | Array | [] | 传统模式：按钮配置数组 |
+| ribbonGroups | Array | [] | **Ribbon模式**：分组配置数组 |
+
+### Ribbon分组配置 (ribbonGroup)
+
+| 属性 | 类型 | 必需 | 说明 |
+|------|------|------|------|
+| name | String | ✅ | 分组名称，显示在分组下方 |
+| subGroups | Array | ✅ | 二级分组数组 |
+
+### 二级分组配置 (subGroup)
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| direction | String | 'horizontal' | 子分组布局：'horizontal' 或 'vertical' |
 | buttons | Array | [] | 按钮配置数组 |
 
 ### 按钮配置 (button)

@@ -38,6 +38,16 @@
                 <ToolbarZ :config="customBgConfig" @button-click="handleButtonClick" />
             </div>
 
+            <div class="demo-section">
+                <h2>Ribbon 分组工具栏</h2>
+                <ToolbarZ :config="ribbonConfig" @button-click="handleButtonClick" />
+            </div>
+
+            <div class="demo-section">
+                <h2>复杂 Ribbon 工具栏</h2>
+                <ToolbarZ :config="complexRibbonConfig" @button-click="handleButtonClick" />
+            </div>
+
             <div class="output">
                 <h3>点击输出:</h3>
                 <pre>{{ lastClickedButton }}</pre>
@@ -378,6 +388,299 @@ export default {
             ]
         }
 
+        // Ribbon 分组工具栏配置
+        const ribbonConfig = {
+            direction: 'horizontal',
+            backgroundColor: '#f8f9fa',
+            ribbonGroups: [
+                {
+                    name: '文件',
+                    subGroups: [
+                        {
+                            direction: 'vertical',
+                            buttons: [
+                                {
+                                    id: 'new',
+                                    name: '新建',
+                                    text: '新建',
+                                    icon: '📄',
+                                    variant: 'default',
+                                    size: 'small'
+                                },
+                                {
+                                    id: 'open',
+                                    name: '打开',
+                                    text: '打开',
+                                    icon: '📂',
+                                    variant: 'default',
+                                    size: 'small'
+                                }
+                            ]
+                        },
+                        {
+                            direction: 'horizontal',
+                            buttons: [
+                                {
+                                    id: 'save',
+                                    name: '保存',
+                                    text: '保存',
+                                    icon: '💾',
+                                    variant: 'primary',
+                                    shortcut: 'Ctrl+S',
+                                    size: 'medium'
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    name: '编辑',
+                    subGroups: [
+                        {
+                            direction: 'horizontal',
+                            buttons: [
+                                {
+                                    id: 'cut',
+                                    name: '剪切',
+                                    icon: '✂️',
+                                    variant: 'default',
+                                    size: 'small'
+                                },
+                                {
+                                    id: 'copy',
+                                    name: '复制',
+                                    icon: '📋',
+                                    variant: 'default',
+                                    size: 'small'
+                                },
+                                {
+                                    id: 'paste',
+                                    name: '粘贴',
+                                    icon: '📄',
+                                    variant: 'default',
+                                    size: 'small'
+                                }
+                            ]
+                        },
+                        {
+                            direction: 'vertical',
+                            buttons: [
+                                {
+                                    id: 'undo',
+                                    name: '撤销',
+                                    text: '撤销',
+                                    icon: '↩️',
+                                    variant: 'secondary',
+                                    size: 'small'
+                                },
+                                {
+                                    id: 'redo',
+                                    name: '重做',
+                                    text: '重做',
+                                    icon: '↪️',
+                                    variant: 'secondary',
+                                    size: 'small'
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    name: '格式',
+                    subGroups: [
+                        {
+                            direction: 'horizontal',
+                            buttons: [
+                                {
+                                    id: 'bold',
+                                    name: '粗体',
+                                    icon: '𝐁',
+                                    variant: 'default',
+                                    size: 'small'
+                                },
+                                {
+                                    id: 'italic',
+                                    name: '斜体',
+                                    icon: '𝐼',
+                                    variant: 'default',
+                                    size: 'small'
+                                },
+                                {
+                                    id: 'underline',
+                                    name: '下划线',
+                                    icon: '𝐔',
+                                    variant: 'default',
+                                    size: 'small'
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+
+        // 复杂 Ribbon 工具栏配置
+        const complexRibbonConfig = {
+            direction: 'horizontal',
+            backgroundColor: '#ffffff',
+            ribbonGroups: [
+                {
+                    name: '主页',
+                    subGroups: [
+                        {
+                            direction: 'vertical',
+                            buttons: [
+                                {
+                                    id: 'paste-large',
+                                    name: '粘贴',
+                                    text: '粘贴',
+                                    icon: '📄',
+                                    variant: 'primary',
+                                    textPosition: 'bottom',
+                                    size: 'large'
+                                }
+                            ]
+                        },
+                        {
+                            direction: 'vertical',
+                            buttons: [
+                                {
+                                    id: 'cut-small',
+                                    name: '剪切',
+                                    text: '剪切',
+                                    icon: '✂️',
+                                    variant: 'default',
+                                    size: 'small'
+                                },
+                                {
+                                    id: 'copy-small',
+                                    name: '复制',
+                                    text: '复制',
+                                    icon: '📋',
+                                    variant: 'default',
+                                    size: 'small'
+                                }
+                            ]
+                        },
+                        {
+                            direction: 'horizontal',
+                            buttons: [
+                                {
+                                    id: 'format-painter',
+                                    name: '格式刷',
+                                    icon: '🖌️',
+                                    variant: 'default',
+                                    size: 'medium'
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    name: '字体',
+                    subGroups: [
+                        {
+                            direction: 'horizontal',
+                            buttons: [
+                                {
+                                    id: 'font-bold',
+                                    name: '粗体',
+                                    icon: '𝐁',
+                                    variant: 'default',
+                                    size: 'small'
+                                },
+                                {
+                                    id: 'font-italic',
+                                    name: '斜体',
+                                    icon: '𝐼',
+                                    variant: 'default',
+                                    size: 'small'
+                                },
+                                {
+                                    id: 'font-underline',
+                                    name: '下划线',
+                                    icon: '𝐔',
+                                    variant: 'default',
+                                    size: 'small'
+                                }
+                            ]
+                        },
+                        {
+                            direction: 'horizontal',
+                            buttons: [
+                                {
+                                    id: 'font-color',
+                                    name: '字体颜色',
+                                    icon: '🎨',
+                                    variant: 'danger',
+                                    size: 'small'
+                                },
+                                {
+                                    id: 'highlight',
+                                    name: '突出显示',
+                                    icon: '🖍️',
+                                    variant: 'default',
+                                    size: 'small'
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    name: '段落',
+                    subGroups: [
+                        {
+                            direction: 'vertical',
+                            buttons: [
+                                {
+                                    id: 'bullet-list',
+                                    name: '项目符号',
+                                    text: '项目符号',
+                                    icon: '•',
+                                    variant: 'default',
+                                    size: 'small'
+                                },
+                                {
+                                    id: 'number-list',
+                                    name: '编号',
+                                    text: '编号',
+                                    icon: '1.',
+                                    variant: 'default',
+                                    size: 'small'
+                                }
+                            ]
+                        },
+                        {
+                            direction: 'horizontal',
+                            buttons: [
+                                {
+                                    id: 'align-left',
+                                    name: '左对齐',
+                                    icon: '⬅️',
+                                    variant: 'default',
+                                    size: 'small'
+                                },
+                                {
+                                    id: 'align-center',
+                                    name: '居中',
+                                    icon: '↔️',
+                                    variant: 'default',
+                                    size: 'small'
+                                },
+                                {
+                                    id: 'align-right',
+                                    name: '右对齐',
+                                    icon: '➡️',
+                                    variant: 'default',
+                                    size: 'small'
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+
         const handleButtonClick = (button) => {
             lastClickedButton.value = JSON.stringify({
                 id: button.id,
@@ -399,6 +702,8 @@ export default {
             variantConfig,
             textPositionConfig,
             customBgConfig,
+            ribbonConfig,
+            complexRibbonConfig,
             lastClickedButton,
             handleButtonClick
         }

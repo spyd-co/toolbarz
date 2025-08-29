@@ -1,16 +1,42 @@
 <template>
-    <div class="toolbar-z" :class="{ 'vertical': direction === 'vertical' }" :style="toolbarStyle">
-        <div v-for="(group, groupIndex) in buttonGroups" :key="groupIndex" class="button-group"
-            :class="{ 'group-separator': groupIndex > 0 }">
-            <button v-for="(button, buttonIndex) in group" :key="buttonIndex" class="toolbar-button" :class="[
-                button.size || 'medium',
-                button.variant || 'default',
-                button.textPosition || 'right',
-                { 'icon-only': !button.text, 'text-only': !button.icon }
-            ]" :title="getTooltipText(button)" @click="handleButtonClick(button)">
-                <span v-if="button.icon" class="button-icon" v-html="button.icon"></span>
-                <span v-if="button.text" class="button-text">{{ button.text }}</span>
-            </button>
+    <div class="toolbar-z" :class="{ 'vertical': direction === 'vertical', 'ribbon-mode': isRibbonMode }"
+        :style="toolbarStyle">
+        <!-- Ribbon 分组模式 (仅水平方向) -->
+        <div v-if="isRibbonMode && direction === 'horizontal'" class="ribbon-groups">
+            <div v-for="(ribbonGroup, groupIndex) in ribbonGroups" :key="groupIndex" class="ribbon-group">
+                <div class="ribbon-group-content">
+                    <div v-for="(subGroup, subIndex) in ribbonGroup.subGroups" :key="subIndex" class="ribbon-sub-group"
+                        :class="{ 'vertical-layout': subGroup.direction === 'vertical' }">
+                        <button v-for="(button, buttonIndex) in subGroup.buttons" :key="buttonIndex"
+                            class="toolbar-button" :class="[
+                                button.size || 'medium',
+                                button.variant || 'default',
+                                button.textPosition || 'right',
+                                { 'icon-only': !button.text, 'text-only': !button.icon }
+                            ]" :title="getTooltipText(button)" @click="handleButtonClick(button)">
+                            <span v-if="button.icon" class="button-icon" v-html="button.icon"></span>
+                            <span v-if="button.text" class="button-text">{{ button.text }}</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="ribbon-group-label">{{ ribbonGroup.name }}</div>
+            </div>
+        </div>
+
+        <!-- 传统分组模式 -->
+        <div v-else class="traditional-groups">
+            <div v-for="(group, groupIndex) in buttonGroups" :key="groupIndex" class="button-group"
+                :class="{ 'group-separator': groupIndex > 0 }">
+                <button v-for="(button, buttonIndex) in group" :key="buttonIndex" class="toolbar-button" :class="[
+                    button.size || 'medium',
+                    button.variant || 'default',
+                    button.textPosition || 'right',
+                    { 'icon-only': !button.text, 'text-only': !button.icon }
+                ]" :title="getTooltipText(button)" @click="handleButtonClick(button)">
+                    <span v-if="button.icon" class="button-icon" v-html="button.icon"></span>
+                    <span v-if="button.text" class="button-text">{{ button.text }}</span>
+                </button>
+            </div>
         </div>
     </div>
 </template>
@@ -33,13 +59,30 @@ export default {
     setup(props, { emit }) {
         const direction = computed(() => props.config.direction || 'horizontal')
 
+        const isRibbonMode = computed(() => {
+            return props.config.ribbonGroups && Array.isArray(props.config.ribbonGroups)
+        })
+
         const toolbarStyle = computed(() => {
             return {
                 backgroundColor: props.config.backgroundColor || '#ffffff'
             }
         })
 
+        // Ribbon 分组处理
+        const ribbonGroups = computed(() => {
+            if (!isRibbonMode.value) return []
+
+            return props.config.ribbonGroups.map(group => ({
+                name: group.name,
+                subGroups: group.subGroups || []
+            }))
+        })
+
+        // 传统分组处理 (向后兼容)
         const buttonGroups = computed(() => {
+            if (isRibbonMode.value) return []
+
             const groups = []
             let currentGroup = []
 
@@ -77,7 +120,9 @@ export default {
 
         return {
             direction,
+            isRibbonMode,
             toolbarStyle,
+            ribbonGroups,
             buttonGroups,
             getTooltipText,
             handleButtonClick
@@ -102,6 +147,90 @@ export default {
 .toolbar-z.vertical {
     flex-direction: column;
     align-items: stretch;
+}
+
+/* Ribbon 模式样式 */
+.toolbar-z.ribbon-mode {
+    padding: 0;
+}
+
+.ribbon-groups {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1px;
+    width: 100%;
+}
+
+.ribbon-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    border-right: 1px solid #bbb;
+    min-height: 70px;
+    position: relative;
+}
+
+.ribbon-group:last-child {
+    border-right: none;
+}
+
+.ribbon-group-content {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    padding: 4px 8px 22px 8px;
+    flex-grow: 1;
+    gap: 4px;
+}
+
+.ribbon-sub-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin-right: 4px;
+}
+
+.ribbon-sub-group:last-child {
+    margin-right: 0;
+}
+
+.ribbon-sub-group.vertical-layout {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+}
+
+.ribbon-sub-group.vertical-layout .toolbar-button {
+    width: 100%;
+    min-width: 50px;
+}
+
+.ribbon-group-label {
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 11px;
+    color: #999;
+    background-color: inherit;
+    padding: 2px 4px;
+    border-top: 1px solid #e0e0e0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 传统分组样式 */
+.traditional-groups {
+    display: flex;
+    flex-direction: inherit;
+    align-items: center;
+    gap: 0;
+    width: 100%;
 }
 
 .button-group {
@@ -204,6 +333,17 @@ export default {
     padding: 8px 12px;
     font-size: 16px;
     min-height: 40px;
+}
+
+/* 大号按钮文字在下方时调整字号和间距 */
+.toolbar-button.large.bottom {
+    padding: 6px 8px;
+    font-size: 12px;
+    max-height: 50px;
+}
+
+.toolbar-button.large.bottom .button-text {
+    font-size: 11px;
 }
 
 /* 仅图标按钮 */
