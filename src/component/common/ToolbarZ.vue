@@ -49,110 +49,99 @@
     </div>
 </template>
 
-<script>
+<script setup>
 import { ref, computed } from 'vue'
 
-export default {
-    name: 'ToolbarZ',
-    props: {
-        config: {
-            type: Object,
-            required: true,
-            validator(value) {
-                return value && Array.isArray(value.buttons)
-            }
-        }
-    },
-    emits: ['button-click'],
-    setup(props, { emit }) {
-        const direction = computed(() => props.config.direction || 'horizontal')
-
-        // 跟踪toggle按钮的状态
-        const toggleStates = ref({})
-
-        const isRibbonMode = computed(() => {
-            return props.config.ribbonGroups && Array.isArray(props.config.ribbonGroups)
-        })
-
-        const toolbarStyle = computed(() => {
-            return {
-                backgroundColor: props.config.backgroundColor || '#ffffff'
-            }
-        })
-
-        // Ribbon 分组处理
-        const ribbonGroups = computed(() => {
-            if (!isRibbonMode.value) return []
-
-            return props.config.ribbonGroups.map(group => ({
-                name: group.name,
-                subGroups: group.subGroups || []
-            }))
-        })
-
-        // 传统分组处理 (向后兼容)
-        const buttonGroups = computed(() => {
-            if (isRibbonMode.value) return []
-
-            const groups = []
-            let currentGroup = []
-
-            props.config.buttons.forEach(button => {
-                if (button.separator && currentGroup.length > 0) {
-                    groups.push(currentGroup)
-                    currentGroup = []
-                }
-                if (!button.separator) {
-                    currentGroup.push(button)
-                }
-            })
-
-            if (currentGroup.length > 0) {
-                groups.push(currentGroup)
-            }
-
-            return groups
-        })
-
-        const getTooltipText = (button) => {
-            let tooltip = button.name || button.text || ''
-            if (button.shortcut) {
-                tooltip += tooltip ? ` (${button.shortcut})` : button.shortcut
-            }
-            return tooltip
-        }
-
-        const handleButtonClick = (button) => {
-            // 处理toggle功能
-            if (button.toggle) {
-                toggleStates.value[button.id] = !toggleStates.value[button.id]
-            }
-
-            emit('button-click', {
-                ...button,
-                toggled: button.toggle ? toggleStates.value[button.id] : undefined
-            })
-
-            if (button.action && typeof button.action === 'function') {
-                button.action()
-            }
-        }
-
-        const isButtonToggled = (button) => {
-            return button.toggle && toggleStates.value[button.id]
-        }
-
-        return {
-            direction,
-            isRibbonMode,
-            toolbarStyle,
-            ribbonGroups,
-            buttonGroups,
-            getTooltipText,
-            handleButtonClick,
-            isButtonToggled
+// 定义props
+const props = defineProps({
+    config: {
+        type: Object,
+        required: true,
+        validator(value) {
+            return value && Array.isArray(value.buttons)
         }
     }
+})
+
+// 定义emits
+const emit = defineEmits(['button-click'])
+
+// 组件逻辑
+const direction = computed(() => props.config.direction || 'horizontal')
+
+// 跟踪toggle按钮的状态
+const toggleStates = ref({})
+
+const isRibbonMode = computed(() => {
+    return props.config.ribbonGroups && Array.isArray(props.config.ribbonGroups)
+})
+
+const toolbarStyle = computed(() => {
+    return {
+        backgroundColor: props.config.backgroundColor || '#ffffff'
+    }
+})
+
+// Ribbon 分组处理
+const ribbonGroups = computed(() => {
+    if (!isRibbonMode.value) return []
+
+    return props.config.ribbonGroups.map(group => ({
+        name: group.name,
+        subGroups: group.subGroups || []
+    }))
+})
+
+// 传统分组处理 (向后兼容)
+const buttonGroups = computed(() => {
+    if (isRibbonMode.value) return []
+
+    const groups = []
+    let currentGroup = []
+
+    props.config.buttons.forEach(button => {
+        if (button.separator && currentGroup.length > 0) {
+            groups.push(currentGroup)
+            currentGroup = []
+        }
+        if (!button.separator) {
+            currentGroup.push(button)
+        }
+    })
+
+    if (currentGroup.length > 0) {
+        groups.push(currentGroup)
+    }
+
+    return groups
+})
+
+const getTooltipText = (button) => {
+    let tooltip = button.name || button.text || ''
+    if (button.shortcut) {
+        tooltip += tooltip ? ` (${button.shortcut})` : button.shortcut
+    }
+    return tooltip
+}
+
+const handleButtonClick = (button) => {
+    // 处理toggle功能
+    if (button.toggle) {
+        toggleStates.value[button.id] = !toggleStates.value[button.id]
+    }
+
+    emit('button-click', {
+        ...button,
+        toggled: button.toggle ? toggleStates.value[button.id] : undefined
+    })
+
+    if (button.action && typeof button.action === 'function') {
+        button.action()
+    }
+}
+
+const isButtonToggled = (button) => {
+    return button.toggle && toggleStates.value[button.id]
 }
 </script>
 
