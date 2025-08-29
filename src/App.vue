@@ -48,6 +48,11 @@
                 <ToolbarZ :config="complexRibbonConfig" @button-click="handleButtonClick" />
             </div>
 
+            <div class="demo-section">
+                <h2>Toggle 功能示例</h2>
+                <ToolbarZ :config="toggleConfig" @button-click="handleButtonClick" />
+            </div>
+
             <div class="output">
                 <h3>点击输出:</h3>
                 <pre>{{ lastClickedButton }}</pre>
@@ -687,6 +692,59 @@ export default {
             ]
         }
 
+        // Toggle 功能示例配置
+        const toggleConfig = {
+            direction: 'horizontal',
+            backgroundColor: '#f8f9fa',
+            buttons: [
+                {
+                    id: 'bold-toggle',
+                    name: '粗体（切换）',
+                    text: '粗体',
+                    icon: '𝐁',
+                    variant: 'default',
+                    size: 'medium',
+                    toggle: true
+                },
+                {
+                    id: 'italic-toggle',
+                    name: '斜体（切换）',
+                    text: '斜体',
+                    icon: '𝐼',
+                    variant: 'default',
+                    size: 'medium',
+                    toggle: true
+                },
+                {
+                    id: 'underline-toggle',
+                    name: '下划线（切换）',
+                    text: '下划线',
+                    icon: '𝐔',
+                    variant: 'primary',
+                    size: 'medium',
+                    toggle: true
+                },
+                { separator: true },
+                {
+                    id: 'normal-button',
+                    name: '普通按钮（无Toggle）',
+                    text: '普通',
+                    icon: '⚪',
+                    variant: 'default',
+                    size: 'medium'
+                },
+                {
+                    id: 'danger-toggle',
+                    name: '危险按钮（切换）',
+                    text: '危险',
+                    icon: '⚠️',
+                    variant: 'danger',
+                    size: 'medium',
+                    toggle: true
+                }
+            ]
+        }
+
         const handleButtonClick = (button) => {
             lastClickedButton.value = JSON.stringify({
                 id: button.id,
@@ -694,6 +752,8 @@ export default {
                 text: button.text,
                 shortcut: button.shortcut,
                 size: button.size,
+                toggle: button.toggle || false,
+                toggled: button.toggled,
                 clicked_at: new Date().toLocaleTimeString()
             }, null, 2)
 
@@ -710,6 +770,7 @@ export default {
             customBgConfig,
             ribbonConfig,
             complexRibbonConfig,
+            toggleConfig,
             lastClickedButton,
             handleButtonClick
         }

@@ -12,7 +12,11 @@
                                 button.size || 'medium',
                                 button.variant || 'default',
                                 button.textPosition || 'right',
-                                { 'icon-only': !button.text, 'text-only': !button.icon }
+                                {
+                                    'icon-only': !button.text,
+                                    'text-only': !button.icon,
+                                    'toggled': isButtonToggled(button)
+                                }
                             ]" :title="getTooltipText(button)" @click="handleButtonClick(button)">
                             <span v-if="button.icon" class="button-icon" v-html="button.icon"></span>
                             <span v-if="button.text" class="button-text">{{ button.text }}</span>
@@ -31,7 +35,11 @@
                     button.size || 'medium',
                     button.variant || 'default',
                     button.textPosition || 'right',
-                    { 'icon-only': !button.text, 'text-only': !button.icon }
+                    {
+                        'icon-only': !button.text,
+                        'text-only': !button.icon,
+                        'toggled': isButtonToggled(button)
+                    }
                 ]" :title="getTooltipText(button)" @click="handleButtonClick(button)">
                     <span v-if="button.icon" class="button-icon" v-html="button.icon"></span>
                     <span v-if="button.text" class="button-text">{{ button.text }}</span>
@@ -58,6 +66,9 @@ export default {
     emits: ['button-click'],
     setup(props, { emit }) {
         const direction = computed(() => props.config.direction || 'horizontal')
+
+        // 跟踪toggle按钮的状态
+        const toggleStates = ref({})
 
         const isRibbonMode = computed(() => {
             return props.config.ribbonGroups && Array.isArray(props.config.ribbonGroups)
@@ -112,10 +123,23 @@ export default {
         }
 
         const handleButtonClick = (button) => {
-            emit('button-click', button)
+            // 处理toggle功能
+            if (button.toggle) {
+                toggleStates.value[button.id] = !toggleStates.value[button.id]
+            }
+
+            emit('button-click', {
+                ...button,
+                toggled: button.toggle ? toggleStates.value[button.id] : undefined
+            })
+
             if (button.action && typeof button.action === 'function') {
                 button.action()
             }
+        }
+
+        const isButtonToggled = (button) => {
+            return button.toggle && toggleStates.value[button.id]
         }
 
         return {
@@ -125,7 +149,8 @@ export default {
             ribbonGroups,
             buttonGroups,
             getTooltipText,
-            handleButtonClick
+            handleButtonClick,
+            isButtonToggled
         }
     }
 }
@@ -303,6 +328,35 @@ export default {
 
 .toolbar-button:focus {
     box-shadow: 0 0 0 1px rgba(0, 123, 255, 0.5);
+}
+
+/* Toggle状态样式 */
+.toolbar-button.toggled {
+    background-color: #d4e9ff;
+    border: 1px solid #3b89ff;
+    color: #333;
+}
+
+.toolbar-button.toggled.primary {
+    background-color: #e2eef7;
+    border: 1px solid #2563eb;
+}
+
+.toolbar-button.toggled.danger {
+    background-color: #ffeaea;
+    border: 1px solid #dc3545;
+}
+
+.toolbar-button.toggled:hover {
+    background-color: #c7e0ff;
+}
+
+.toolbar-button.toggled.primary:hover {
+    background-color: #d6e6f7;
+}
+
+.toolbar-button.toggled.danger:hover {
+    background-color: #ffd6d6;
 }
 
 /* 按钮尺寸 */
