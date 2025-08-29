@@ -1,0 +1,475 @@
+<template>
+    <div id="app">
+        <div class="container">
+            <h1>ToolbarZ 示例</h1>
+
+            <div class="demo-section">
+                <h2>水平工具栏</h2>
+                <ToolbarZ :config="horizontalConfig" @button-click="handleButtonClick" />
+            </div>
+
+            <div class="demo-section">
+                <h2>垂直工具栏</h2>
+                <ToolbarZ :config="verticalConfig" @button-click="handleButtonClick" />
+            </div>
+
+            <div class="demo-section">
+                <h2>不同尺寸的工具栏</h2>
+                <ToolbarZ :config="sizeConfig" @button-click="handleButtonClick" />
+            </div>
+
+            <div class="demo-section">
+                <h2>仅图标工具栏</h2>
+                <ToolbarZ :config="iconOnlyConfig" @button-click="handleButtonClick" />
+            </div>
+
+            <div class="demo-section">
+                <h2>背景色变体工具栏</h2>
+                <ToolbarZ :config="variantConfig" @button-click="handleButtonClick" />
+            </div>
+
+            <div class="demo-section">
+                <h2>文字位置示例</h2>
+                <ToolbarZ :config="textPositionConfig" @button-click="handleButtonClick" />
+            </div>
+
+            <div class="demo-section">
+                <h2>自定义背景色工具栏</h2>
+                <ToolbarZ :config="customBgConfig" @button-click="handleButtonClick" />
+            </div>
+
+            <div class="output">
+                <h3>点击输出:</h3>
+                <pre>{{ lastClickedButton }}</pre>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script>
+import { ref } from 'vue'
+import ToolbarZ from './component/common/ToolbarZ.vue'
+
+export default {
+    name: 'App',
+    components: {
+        ToolbarZ
+    },
+    setup() {
+        const lastClickedButton = ref('点击任意按钮查看输出...')
+
+        // 水平工具栏配置
+        const horizontalConfig = {
+            direction: 'horizontal',
+            buttons: [
+                {
+                    id: 'new',
+                    name: '新建文件',
+                    text: '新建',
+                    icon: '📄',
+                    shortcut: 'Ctrl+N',
+                    size: 'medium'
+                },
+                {
+                    id: 'open',
+                    name: '打开文件',
+                    text: '打开',
+                    icon: '📂',
+                    shortcut: 'Ctrl+O',
+                    size: 'medium'
+                },
+                {
+                    id: 'save',
+                    name: '保存文件',
+                    text: '保存',
+                    icon: '💾',
+                    shortcut: 'Ctrl+S',
+                    size: 'medium'
+                },
+                { separator: true },
+                {
+                    id: 'cut',
+                    name: '剪切',
+                    text: '剪切',
+                    icon: '✂️',
+                    shortcut: 'Ctrl+X',
+                    size: 'medium'
+                },
+                {
+                    id: 'copy',
+                    name: '复制',
+                    text: '复制',
+                    icon: '📋',
+                    shortcut: 'Ctrl+C',
+                    size: 'medium'
+                },
+                {
+                    id: 'paste',
+                    name: '粘贴',
+                    text: '粘贴',
+                    icon: '📄',
+                    shortcut: 'Ctrl+V',
+                    size: 'medium'
+                },
+                { separator: true },
+                {
+                    id: 'undo',
+                    name: '撤销',
+                    text: '撤销',
+                    icon: '↩️',
+                    shortcut: 'Ctrl+Z',
+                    size: 'medium'
+                },
+                {
+                    id: 'redo',
+                    name: '重做',
+                    text: '重做',
+                    icon: '↪️',
+                    shortcut: 'Ctrl+Y',
+                    size: 'medium'
+                }
+            ]
+        }
+
+        // 垂直工具栏配置
+        const verticalConfig = {
+            direction: 'vertical',
+            buttons: [
+                {
+                    id: 'bold',
+                    name: '粗体',
+                    text: '粗体',
+                    icon: '𝐁',
+                    shortcut: 'Ctrl+B',
+                    size: 'medium'
+                },
+                {
+                    id: 'italic',
+                    name: '斜体',
+                    text: '斜体',
+                    icon: '𝐼',
+                    shortcut: 'Ctrl+I',
+                    size: 'medium'
+                },
+                {
+                    id: 'underline',
+                    name: '下划线',
+                    text: '下划线',
+                    icon: '𝐔',
+                    shortcut: 'Ctrl+U',
+                    size: 'medium'
+                },
+                { separator: true },
+                {
+                    id: 'align-left',
+                    name: '左对齐',
+                    text: '左对齐',
+                    icon: '⬅️',
+                    size: 'medium'
+                },
+                {
+                    id: 'align-center',
+                    name: '居中对齐',
+                    text: '居中',
+                    icon: '↔️',
+                    size: 'medium'
+                },
+                {
+                    id: 'align-right',
+                    name: '右对齐',
+                    text: '右对齐',
+                    icon: '➡️',
+                    size: 'medium'
+                }
+            ]
+        }
+
+        // 不同尺寸的工具栏配置
+        const sizeConfig = {
+            direction: 'horizontal',
+            buttons: [
+                {
+                    id: 'small-btn',
+                    name: '小按钮',
+                    text: '小',
+                    icon: '🔹',
+                    size: 'small'
+                },
+                {
+                    id: 'medium-btn',
+                    name: '中按钮',
+                    text: '中',
+                    icon: '🔸',
+                    size: 'medium'
+                },
+                {
+                    id: 'large-btn',
+                    name: '大按钮',
+                    text: '大',
+                    icon: '🔶',
+                    size: 'large'
+                },
+                { separator: true },
+                {
+                    id: 'no-shortcut',
+                    name: '无快捷键按钮',
+                    text: '无快捷键',
+                    icon: '⭕',
+                    size: 'medium'
+                }
+            ]
+        }
+
+        // 仅图标工具栏配置
+        const iconOnlyConfig = {
+            direction: 'horizontal',
+            buttons: [
+                {
+                    id: 'home',
+                    name: '首页',
+                    icon: '🏠',
+                    shortcut: 'Alt+H',
+                    size: 'medium'
+                },
+                {
+                    id: 'settings',
+                    name: '设置',
+                    icon: '⚙️',
+                    shortcut: 'Alt+S',
+                    size: 'medium'
+                },
+                {
+                    id: 'help',
+                    name: '帮助',
+                    icon: '❓',
+                    shortcut: 'F1',
+                    size: 'medium'
+                },
+                { separator: true },
+                {
+                    id: 'text-only',
+                    name: '仅文字按钮',
+                    text: '仅文字',
+                    size: 'medium'
+                },
+                {
+                    id: 'no-icon-no-shortcut',
+                    name: '无图标无快捷键',
+                    text: '简单按钮',
+                    size: 'medium'
+                }
+            ]
+        }
+
+        // 背景色变体工具栏配置
+        const variantConfig = {
+            direction: 'horizontal',
+            backgroundColor: '#f8f9fa',
+            buttons: [
+                {
+                    id: 'default-btn',
+                    name: '默认按钮',
+                    text: '默认',
+                    icon: '⚪',
+                    variant: 'default',
+                    size: 'medium'
+                },
+                {
+                    id: 'primary-btn',
+                    name: '主要按钮',
+                    text: '主要',
+                    icon: '🔵',
+                    variant: 'primary',
+                    size: 'medium'
+                },
+                {
+                    id: 'secondary-btn',
+                    name: '次要按钮',
+                    text: '次要',
+                    icon: '⚫',
+                    variant: 'secondary',
+                    size: 'medium'
+                },
+                {
+                    id: 'danger-btn',
+                    name: '危险按钮',
+                    text: '危险',
+                    icon: '🔴',
+                    variant: 'danger',
+                    size: 'medium'
+                }
+            ]
+        }
+
+        // 文字位置示例工具栏配置
+        const textPositionConfig = {
+            direction: 'horizontal',
+            backgroundColor: '#ffffff',
+            buttons: [
+                {
+                    id: 'right-text',
+                    name: '文字在右侧',
+                    text: '右侧',
+                    icon: '📝',
+                    textPosition: 'right',
+                    size: 'medium'
+                },
+                {
+                    id: 'bottom-text',
+                    name: '文字在下方',
+                    text: '下方',
+                    icon: '📝',
+                    textPosition: 'bottom',
+                    size: 'medium'
+                },
+                { separator: true },
+                {
+                    id: 'right-primary',
+                    name: '主要按钮文字右侧',
+                    text: '保存',
+                    icon: '💾',
+                    textPosition: 'right',
+                    variant: 'primary',
+                    size: 'medium'
+                },
+                {
+                    id: 'bottom-primary',
+                    name: '主要按钮文字下方',
+                    text: '删除',
+                    icon: '🗑️',
+                    textPosition: 'bottom',
+                    variant: 'danger',
+                    size: 'medium'
+                }
+            ]
+        }
+
+        // 自定义背景色工具栏配置
+        const customBgConfig = {
+            direction: 'horizontal',
+            backgroundColor: '#e3f2fd',
+            buttons: [
+                {
+                    id: 'edit-btn',
+                    name: '编辑',
+                    text: '编辑',
+                    icon: '✏️',
+                    variant: 'default',
+                    size: 'medium'
+                },
+                {
+                    id: 'save-btn',
+                    name: '保存',
+                    text: '保存',
+                    icon: '💾',
+                    variant: 'primary',
+                    shortcut: 'Ctrl+S',
+                    size: 'medium'
+                },
+                { separator: true },
+                {
+                    id: 'delete-btn',
+                    name: '删除',
+                    icon: '🗑️',
+                    variant: 'danger',
+                    shortcut: 'Delete',
+                    size: 'medium'
+                }
+            ]
+        }
+
+        const handleButtonClick = (button) => {
+            lastClickedButton.value = JSON.stringify({
+                id: button.id,
+                name: button.name,
+                text: button.text,
+                shortcut: button.shortcut,
+                size: button.size,
+                clicked_at: new Date().toLocaleTimeString()
+            }, null, 2)
+
+            console.log('按钮被点击:', button)
+        }
+
+        return {
+            horizontalConfig,
+            verticalConfig,
+            sizeConfig,
+            iconOnlyConfig,
+            variantConfig,
+            textPositionConfig,
+            customBgConfig,
+            lastClickedButton,
+            handleButtonClick
+        }
+    }
+}
+</script>
+
+<style>
+#app {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #34495e;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 5px;
+}
+
+h3 {
+    color: #7f8c8d;
+    margin-bottom: 10px;
+}
+
+.demo-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.output {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    border-radius: 8px;
+}
+
+.output pre {
+    background-color: #34495e;
+    padding: 15px;
+    border-radius: 4px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* 让垂直工具栏显示在合适的宽度 */
+.demo-section:nth-child(3) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.demo-section:nth-child(3) .toolbar-z {
+    width: fit-content;
+}
+</style>
