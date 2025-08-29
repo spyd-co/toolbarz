@@ -166,8 +166,8 @@ export default {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    border-right: 1px solid #bbb;
-    min-height: 70px;
+    border-right: 1px solid #eeeeee;
+    min-height: 80px;
     position: relative;
 }
 
@@ -179,7 +179,7 @@ export default {
     display: flex;
     flex-direction: row;
     align-items: stretch;
-    padding: 4px 8px 22px 8px;
+    padding: 2px 8px 22px 8px;
     flex-grow: 1;
     gap: 4px;
 }
@@ -218,7 +218,7 @@ export default {
     color: #999;
     background-color: inherit;
     padding: 2px 4px;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid #f8e8f8;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -325,13 +325,13 @@ export default {
 
 .toolbar-button.medium {
     padding: 6px 8px;
-    font-size: 14px;
+    font-size: 12px;
     min-height: 32px;
 }
 
 .toolbar-button.large {
     padding: 8px 12px;
-    font-size: 16px;
+    font-size: 12px;
     min-height: 40px;
 }
 
@@ -340,10 +340,12 @@ export default {
     padding: 6px 8px;
     font-size: 12px;
     max-height: 50px;
+    margin-top: 5px;
 }
 
 .toolbar-button.large.bottom .button-text {
-    font-size: 11px;
+    font-size: 12px;
+    margin-top: 4px;
 }
 
 /* 仅图标按钮 */

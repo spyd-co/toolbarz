@@ -745,7 +745,7 @@ h3 {
 .demo-section {
     margin-bottom: 30px;
     padding: 20px;
-    background-color: #f8f9fa;
+    background-color: #666666;
     border-radius: 8px;
     border: 1px solid #e9ecef;
 }
