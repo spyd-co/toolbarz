@@ -212,13 +212,6 @@ export default {
                     icon: '🔸',
                     size: 'medium'
                 },
-                {
-                    id: 'large-btn',
-                    name: '大按钮',
-                    text: '大',
-                    icon: '🔶',
-                    size: 'large'
-                },
                 { separator: true },
                 {
                     id: 'no-shortcut',
@@ -290,14 +283,6 @@ export default {
                     text: '主要',
                     icon: '🔵',
                     variant: 'primary',
-                    size: 'medium'
-                },
-                {
-                    id: 'secondary-btn',
-                    name: '次要按钮',
-                    text: '次要',
-                    icon: '⚫',
-                    variant: 'secondary',
                     size: 'medium'
                 },
                 {
@@ -470,7 +455,7 @@ export default {
                                     name: '撤销',
                                     text: '撤销',
                                     icon: '↩️',
-                                    variant: 'secondary',
+                                    variant: 'default',
                                     size: 'small'
                                 },
                                 {
@@ -478,7 +463,28 @@ export default {
                                     name: '重做',
                                     text: '重做',
                                     icon: '↪️',
-                                    variant: 'secondary',
+                                    variant: 'default',
+                                    size: 'small'
+                                }
+                            ]
+                        },
+                        {
+                            direction: 'vertical',
+                            buttons: [
+                                {
+                                    id: 'undo',
+                                    name: '撤销',
+                                    text: '撤销',
+                                    icon: '↩️',
+                                    variant: 'default',
+                                    size: 'small'
+                                },
+                                {
+                                    id: 'redo',
+                                    name: '重做',
+                                    text: '重做',
+                                    icon: '↪️',
+                                    variant: 'default',
                                     size: 'small'
                                 }
                             ]
@@ -537,7 +543,7 @@ export default {
                                     icon: '📄',
                                     variant: 'primary',
                                     textPosition: 'bottom',
-                                    size: 'large'
+                                    size: 'medium'
                                 }
                             ]
                         },

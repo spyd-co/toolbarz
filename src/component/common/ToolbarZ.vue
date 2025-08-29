@@ -179,7 +179,7 @@ export default {
     display: flex;
     flex-direction: row;
     align-items: stretch;
-    padding: 2px 8px 22px 8px;
+    padding: 3px 8px 22px 8px;
     flex-grow: 1;
     gap: 4px;
 }
@@ -188,7 +188,7 @@ export default {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 0;
+    gap: 1px;
     flex-wrap: wrap;
     margin-right: 4px;
 }
@@ -214,7 +214,7 @@ export default {
     left: 0;
     right: 0;
     text-align: center;
-    font-size: 11px;
+    font-size: 10px;
     color: #999;
     background-color: inherit;
     padding: 2px 4px;
@@ -229,7 +229,7 @@ export default {
     display: flex;
     flex-direction: inherit;
     align-items: center;
-    gap: 0;
+    gap: 1px;
     width: 100%;
 }
 
@@ -237,7 +237,7 @@ export default {
     display: flex;
     flex-direction: inherit;
     align-items: center;
-    gap: 0;
+    gap: 1px;
 }
 
 .button-group.group-separator {
@@ -277,18 +277,11 @@ export default {
 }
 
 .toolbar-button.primary {
-    background-color: #3b89ff;
-    color: #ffffff;
-}
-
-.toolbar-button.secondary {
-    background-color: #7e7e7e;
-    color: #ffffff;
+    color: #3b89ff;
 }
 
 .toolbar-button.danger {
-    background-color: #e75454;
-    color: #ffffff;
+    color: #e75454;
 }
 
 /* 悬停效果 */
@@ -297,15 +290,11 @@ export default {
 }
 
 .toolbar-button.primary:hover {
-    background-color: #6b8aa8;
-}
-
-.toolbar-button.secondary:hover {
-    background-color: #757d84;
+    background-color: #e2eef7;
 }
 
 .toolbar-button.danger:hover {
-    background-color: #b3717c;
+    background-color: #e2eef7;
 }
 
 .toolbar-button:active {
@@ -324,26 +313,18 @@ export default {
 }
 
 .toolbar-button.medium {
-    padding: 6px 8px;
+    padding: 4px 8px;
     font-size: 12px;
-    min-height: 32px;
+    min-height: 28px;
 }
 
-.toolbar-button.large {
+.toolbar-button.medium.bottom {
     padding: 8px 12px;
     font-size: 12px;
-    min-height: 40px;
+    margin-top: 3px;
 }
 
-/* 大号按钮文字在下方时调整字号和间距 */
-.toolbar-button.large.bottom {
-    padding: 6px 8px;
-    font-size: 12px;
-    max-height: 50px;
-    margin-top: 5px;
-}
-
-.toolbar-button.large.bottom .button-text {
+.toolbar-button.medium.bottom .button-text {
     font-size: 12px;
     margin-top: 4px;
 }
@@ -359,11 +340,6 @@ export default {
     width: 32px;
 }
 
-.toolbar-button.icon-only.large {
-    padding: 8px;
-    width: 40px;
-}
-
 /* 仅文字按钮 */
 .toolbar-button.text-only {
     min-width: auto;
@@ -374,6 +350,8 @@ export default {
     align-items: center;
     justify-content: center;
     line-height: 1;
+    min-width: 16px;
+    min-height: 16px;
 }
 
 .button-text {
@@ -420,12 +398,6 @@ export default {
     height: 14px;
 }
 
-.toolbar-button.large .button-icon svg,
-.toolbar-button.large .button-icon img {
-    width: 18px;
-    height: 18px;
-}
-
 /* 禁用状态 */
 .toolbar-button:disabled {
     opacity: 0.4;
@@ -437,7 +409,6 @@ export default {
 }
 
 .toolbar-button.primary:disabled:hover,
-.toolbar-button.secondary:disabled:hover,
 .toolbar-button.danger:disabled:hover {
     background-color: inherit;
 }
