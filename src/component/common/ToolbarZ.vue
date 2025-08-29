@@ -285,14 +285,14 @@ export default {
     align-items: center;
     justify-content: center;
     gap: 4px;
-    border: none;
+    border: 1px solid transparent;
     background-color: transparent;
     color: #333;
     border-radius: 0;
     cursor: pointer;
     font-family: inherit;
     font-size: 14px;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
     outline: none;
 }
 
@@ -327,36 +327,56 @@ export default {
 }
 
 .toolbar-button:focus {
-    box-shadow: 0 0 0 1px rgba(0, 123, 255, 0.5);
+    outline: none;
+    border-color: transparent;
+}
+
+.toolbar-button:focus:not(.toggled) {
+    border-color: transparent;
 }
 
 /* Toggle状态样式 */
 .toolbar-button.toggled {
     background-color: #d4e9ff;
-    border: 1px solid #3b89ff;
+    border-color: #3b89ff;
     color: #333;
 }
 
 .toolbar-button.toggled.primary {
     background-color: #e2eef7;
-    border: 1px solid #2563eb;
+    border-color: #2563eb;
 }
 
 .toolbar-button.toggled.danger {
     background-color: #ffeaea;
-    border: 1px solid #dc3545;
+    border-color: #dc3545;
 }
 
 .toolbar-button.toggled:hover {
     background-color: #c7e0ff;
+    border-color: #3b89ff;
 }
 
 .toolbar-button.toggled.primary:hover {
     background-color: #d6e6f7;
+    border-color: #2563eb;
 }
 
 .toolbar-button.toggled.danger:hover {
     background-color: #ffd6d6;
+    border-color: #dc3545;
+}
+
+.toolbar-button.toggled:focus {
+    border-color: #3b89ff;
+}
+
+.toolbar-button.toggled.primary:focus {
+    border-color: #2563eb;
+}
+
+.toolbar-button.toggled.danger:focus {
+    border-color: #dc3545;
 }
 
 /* 按钮尺寸 */
