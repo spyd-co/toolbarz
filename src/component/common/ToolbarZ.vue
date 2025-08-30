@@ -60,6 +60,14 @@ const props = defineProps({
         validator(value) {
             return value && Array.isArray(value.buttons)
         }
+    },
+    width: {
+        type: [String, Number],
+        default: null
+    },
+    height: {
+        type: [String, Number],
+        default: null
     }
 })
 
@@ -77,9 +85,21 @@ const isRibbonMode = computed(() => {
 })
 
 const toolbarStyle = computed(() => {
-    return {
+    const style = {
         backgroundColor: props.config.backgroundColor || '#ffffff'
     }
+
+    // 添加width样式
+    if (props.width !== null) {
+        style.width = typeof props.width === 'number' ? `${props.width}px` : props.width
+    }
+
+    // 添加height样式
+    if (props.height !== null) {
+        style.height = typeof props.height === 'number' ? `${props.height}px` : props.height
+    }
+
+    return style
 })
 
 // Ribbon 分组处理
@@ -151,7 +171,7 @@ const isButtonToggled = (button) => {
     flex-direction: row;
     align-items: center;
     gap: 0;
-    padding: 4px;
+    padding: 0 4px;
     background-color: #ffffff;
     border: none;
     border-radius: 0;
@@ -161,6 +181,7 @@ const isButtonToggled = (button) => {
 .toolbar-z.vertical {
     flex-direction: column;
     align-items: stretch;
+    height: auto;
 }
 
 /* Ribbon 模式样式 */

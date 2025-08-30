@@ -53,6 +53,18 @@
                 <ToolbarZ :config="toggleConfig" @button-click="handleButtonClick" />
             </div>
 
+            <div class="demo-section">
+                <h2>固定尺寸工具栏</h2>
+                <h3>固定宽度600px，高度80px</h3>
+                <ToolbarZ :config="horizontalConfig" :width="600" :height="80" @button-click="handleButtonClick" />
+
+                <h3 style="margin-top: 20px;">固定宽度100px，自动高度（垂直）</h3>
+                <ToolbarZ :config="verticalConfig" :width="100" @button-click="handleButtonClick" />
+
+                <h3 style="margin-top: 20px;">使用字符串尺寸：50% x 120px</h3>
+                <ToolbarZ :config="sizeConfig" width="50%" :height="120" @button-click="handleButtonClick" />
+            </div>
+
             <div class="output">
                 <h3>点击输出:</h3>
                 <pre>{{ lastClickedButton }}</pre>
